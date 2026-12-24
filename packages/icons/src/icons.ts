@@ -3,6 +3,7 @@
  * SVG. No dependencies and no DOM, so it runs in Node, Bun, Workers, browsers
  * and design tool plugins.
  */
+import { sharpBody, sharpRootAttrs } from "./sharp";
 import { renderIconV2Body } from "./icons-v2";
 import { createIdFactory, type MakeId } from "./id";
 import type {
@@ -383,8 +384,12 @@ export function renderIconBody(d: IconRecord, options: RenderIconOptions = {}): 
     "stroke-linejoin": "round",
   };
 
-  // CORNER-HOOK: when options.corner === "sharp" and style !== "frost", transform `body` and the
-  // stroke-linecap / stroke-linejoin entries of `attrs` here. Only Rounded is drawn for now.
+  // Sharp corners are a transform of the finished Rounded drawing, applied once. Frost has no
+  // Sharp form, so it is left as drawn.
+  if (options.corner === "sharp" && style !== "frost") {
+    body = sharpBody(body);
+    Object.assign(attrs, sharpRootAttrs(attrs));
+  }
 
   if (ink !== "currentColor") body = body.split("currentColor").join(ink);
   if (!options.forExport) {

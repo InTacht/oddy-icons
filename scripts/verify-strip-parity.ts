@@ -9,7 +9,7 @@
  *   bun run scripts/strip-data.ts && bun run scripts/verify-strip-parity.ts
  */
 import type { IconRecord, IconVariant } from "../packages/icons/src/types";
-import { loadEngine } from "./engine";
+import * as engine from "./engine";
 import { OUTPUT_PATH, SOURCE_PATH } from "./strip-data";
 
 const LINE_FINISHES: readonly IconVariant[] = ["outline", "filled", "duotone", "duo-stroke"];
@@ -17,7 +17,6 @@ const STROKE_WEIGHTS = [1.25, 1, 1.5, 1.75] as const;
 const MAX_PRINTED = 10;
 
 const started = performance.now();
-const engine = await loadEngine();
 const [source, stripped] = await Promise.all(
   [SOURCE_PATH, OUTPUT_PATH].map(async (path) =>
     engine.parseIconDatasetBytes(await Bun.file(path).bytes()),

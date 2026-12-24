@@ -11,6 +11,10 @@
   "scripts": {
     "build": "turbo build",
     "typecheck": "turbo typecheck",
+    "typecheck:scripts": "tsc --noEmit -p tsconfig.json",
+    "strip": "bun run scripts/strip-data.ts",
+    "verify:strip": "bun run scripts/verify-strip-parity.ts",
+    "verify:counts": "bun run scripts/count-check.ts",
     "test": "turbo test"
   },
   "devDependencies": {
