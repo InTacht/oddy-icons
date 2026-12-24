@@ -1,0 +1,21 @@
+{
+  "name": "oddy-icons",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "turbo": "^2.11.14",
+    "typescript": "^5.9.3"
+  }
+}
