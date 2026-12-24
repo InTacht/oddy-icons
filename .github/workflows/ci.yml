@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The changed icons report reads the data file from origin/main.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Report changed icons
+        if: github.event_name == 'pull_request'
+        run: bun run scripts/changed-icons-report.ts >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Strip data
+        run: bun run scripts/strip-data.ts
+
+      - name: Strip parity
+        run: bun run scripts/verify-strip-parity.ts
+
+      - name: Test
+        run: bun run test
+
+      - name: Typecheck packages
+        run: bun run typecheck
+
+      - name: Typecheck scripts
+        run: bunx tsc --noEmit -p tsconfig.json
+
+      - name: Repeat-build check
+        run: |
+          sha256sum packages/icons/dist/icons.bin.gz > "$RUNNER_TEMP/first-build.sha256"
+          rm packages/icons/dist/icons.bin.gz
+          bun run scripts/strip-data.ts
+          sha256sum --check "$RUNNER_TEMP/first-build.sha256"
+
+      - name: Count check
+        run: bun run scripts/count-check.ts
+
+      # Placeholder: build the packages once they have build scripts.
+      # - name: Build packages
+      #   run: bun run build
+
+      # Placeholder: an app that imports ten icons must bundle only those ten.
+      # - name: Tree-shake check
+      #   run: <command from the package checks>
