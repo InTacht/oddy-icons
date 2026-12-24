@@ -1,10 +1,55 @@
 {
   "name": "@oddy-ink/icons",
   "version": "0.0.0",
+  "description": "7,712 icons in Outline, Filled, Duotone, Duo Stroke and Frost, with Rounded or Sharp corners: the icon data and a drawing engine that turns it into SVG.",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "svg",
+    "svg-icons",
+    "duotone",
+    "outline-icons",
+    "design-system",
+    "oddy"
+  ],
+  "homepage": "https://oddy.ink",
+  "bugs": "https://github.com/InTacht/oddy-icons/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InTacht/oddy-icons.git",
+    "directory": "packages/icons"
+  },
   "license": "MIT",
   "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "default": "./dist/engine.js"
+    },
+    "./icons.bin.gz": "./dist/icons.bin.gz",
+    "./icons.json": "./dist/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
+    "build": "bun run scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test --pass-with-no-tests"
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "dts-bundle-generator": "^10.0.0"
   }
 }
