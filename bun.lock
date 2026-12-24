@@ -14,6 +14,7 @@
       "name": "@oddy-ink/figma-plugin",
       "version": "0.0.0",
       "devDependencies": {
+        "@figma/plugin-typings": "^1.143.0",
         "@oddy-ink/icons": "workspace:*",
       },
     },
@@ -40,6 +41,8 @@
     },
   },
   "packages": {
+    "@figma/plugin-typings": ["@figma/plugin-typings@1.143.0", "", {}, "sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg=="],
+
     "@oddy-ink/figma-plugin": ["@oddy-ink/figma-plugin@workspace:apps/figma-plugin"],
 
     "@oddy-ink/icons": ["@oddy-ink/icons@workspace:packages/icons"],

@@ -4,7 +4,14 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "test:browser": "bun run scripts/browser-check.ts"
+  },
   "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
     "@oddy-ink/icons": "workspace:*"
   }
 }
