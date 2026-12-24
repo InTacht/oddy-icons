@@ -46,6 +46,8 @@ After a rebuild, close the plugin and run it again. There is no need to import i
 
 Figma turns each drawing into its own layers, and its documentation does not say how it treats blur, clipping and masks. This test shows whether each finish survives.
 
+What is known so far, from importing the wallet in every finish through Figma's plugin API: masks and clip paths import faithfully, including a mask inside a mask, and the blur filter that Frost uses is dropped. The plugin therefore restores the glow itself after each Frost import, as a Figma layer blur on the clipped layer (`src/frost.ts`). The test below still matters, because it shows the result in the real plugin and at your own zoom levels.
+
 1. Build, then import `apps/figma-plugin/dist/dev/manifest.json` as above.
 2. Run **oddy icons (dev)** and click **Test import** at the bottom of the window.
 3. A white frame appears with nine wallets: Frost, then Outline, Filled, Duotone and Duo Stroke, then the same four with Sharp corners. The strip under the button shows how they should look, in the same order.

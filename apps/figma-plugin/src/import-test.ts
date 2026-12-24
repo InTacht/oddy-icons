@@ -1,10 +1,11 @@
 /** Development builds only: one icon in every finish, to judge how Figma imports each. */
+import { restoreFrostBlur } from "./frost";
 import { layerName, type IconPayload } from "./messages";
 
 const CELL = 176;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
 
-/** What the importer made of the drawing. A blur of 0 on Frost means the glow was lost. */
+/** What is on the canvas after import. Figma drops the blur and the plugin restores it, so a blur of 0 on Frost means the glow was lost. */
 function describeImport(root: FrameNode): string {
   const nodes = root.findAll(() => true);
   const masks = nodes.filter((node) => "isMask" in node && node.isMask).length;
@@ -31,6 +32,7 @@ export async function insertImportTest(icons: IconPayload[]): Promise<void> {
     try {
       const node = figma.createNodeFromSvg(icon.svg);
       node.name = name;
+      if (icon.finish === "frost") restoreFrostBlur(node, icon.svg);
       board.appendChild(node);
       node.x = i * CELL + (CELL - node.width) / 2;
       node.y = 24;

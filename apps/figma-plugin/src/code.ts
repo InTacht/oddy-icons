@@ -3,6 +3,7 @@
  * decodes icon data or draws; the UI sends finished SVG.
  */
 import "./flags";
+import { restoreFrostBlur } from "./frost";
 import { insertImportTest } from "./import-test";
 import { isIconPayload, layerName, type IconPayload, type MainMessage, type UiMessage } from "./messages";
 
@@ -52,6 +53,7 @@ function place(icon: IconPayload, container: Container, centre: Vector, avoidOve
   try {
     node.name = layerName(icon);
     node.setPluginData(ICON_MARK, icon.name);
+    if (icon.finish === "frost") restoreFrostBlur(node, icon.svg);
     let x = Math.round(centre.x - node.width / 2);
     const y = Math.round(centre.y - node.height / 2);
     if (avoidOverlap) {
