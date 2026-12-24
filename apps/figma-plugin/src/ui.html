@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>oddy icons</title>
+    <style>/*__CSS__*/</style>
+  </head>
+  <body>
+    <main id="app" aria-busy="true">
+      <div class="controls">
+        <div class="row">
+          <input id="search" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off" spellcheck="false" />
+          <select id="category" aria-label="Category"></select>
+        </div>
+
+        <fieldset id="finish" class="segments">
+          <legend class="hidden">Finish</legend>
+        </fieldset>
+
+        <div class="row">
+          <fieldset id="corner" class="segments" aria-describedby="hint">
+            <legend class="hidden">Corners</legend>
+          </fieldset>
+          <label class="field">Stroke <select id="stroke" aria-describedby="hint"></select></label>
+          <label class="field">Size <select id="size"></select></label>
+        </div>
+
+        <div class="row">
+          <fieldset id="swatches" class="swatches">
+            <legend class="hidden">Colour</legend>
+          </fieldset>
+          <input id="picker" type="color" aria-label="Pick a colour" />
+          <input id="hex" type="text" maxlength="7" aria-label="Colour as hex" autocomplete="off" spellcheck="false" />
+        </div>
+        <p id="hint" class="hint"></p>
+      </div>
+
+      <div id="scroller" tabindex="0" role="grid" aria-label="Icons">
+        <div id="rows" role="presentation"></div>
+        <div id="empty" class="empty" hidden>
+          <p id="empty-text"></p>
+          <button id="reset" type="button">Show all icons</button>
+        </div>
+      </div>
+
+      <div id="import-test" class="import-test" hidden></div>
+
+      <footer>
+        <span id="count" role="status">Loading icons</span>
+        <span class="secondary">Click to insert, or drag to the canvas</span>
+      </footer>
+    </main>
+    <script id="icon-data" type="application/octet-stream">__DATA__</script>
+    <script>/*__JS__*/</script>
+  </body>
+</html>
