@@ -13,6 +13,9 @@
     "apps/figma-plugin": {
       "name": "@oddy-ink/figma-plugin",
       "version": "0.0.0",
+      "devDependencies": {
+        "@oddy-ink/icons": "workspace:*",
+      },
     },
     "packages/icons": {
       "name": "@oddy-ink/icons",
@@ -24,10 +27,16 @@
     "packages/react": {
       "name": "@oddy-ink/react",
       "version": "0.0.0",
+      "devDependencies": {
+        "@oddy-ink/icons": "workspace:*",
+      },
     },
     "packages/static": {
       "name": "@oddy-ink/static",
       "version": "0.0.0",
+      "devDependencies": {
+        "@oddy-ink/icons": "workspace:*",
+      },
     },
   },
   "packages": {

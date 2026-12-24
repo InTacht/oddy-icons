@@ -61,6 +61,7 @@ jobs:
           rm packages/icons/dist/icons.bin.gz
           bun run scripts/strip-data.ts
           sha256sum --check "$RUNNER_TEMP/first-build.sha256"
+          cat "$RUNNER_TEMP/first-build.sha256"
 
       - name: Count check
         run: bun run scripts/count-check.ts
