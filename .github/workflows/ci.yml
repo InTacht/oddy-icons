@@ -43,6 +43,9 @@ jobs:
       - name: Strip parity
         run: bun run scripts/verify-strip-parity.ts
 
+      - name: Build packages
+        run: bun run build
+
       - name: Test
         run: bun run test
 
@@ -61,10 +64,6 @@ jobs:
 
       - name: Count check
         run: bun run scripts/count-check.ts
-
-      # Placeholder: build the packages once they have build scripts.
-      # - name: Build packages
-      #   run: bun run build
 
       # Placeholder: an app that imports ten icons must bundle only those ten.
       # - name: Tree-shake check
