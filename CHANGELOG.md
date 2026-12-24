@@ -4,6 +4,13 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.1.0-rc.1]
+
+First release candidate, published to npm under the `next` tag.
+
 ### Added
 
-- Repository scaffold, the icon source data and the shared type contracts.
+- `@oddy-ink/icons`: the icon data, the icon list and the drawing engine, with Rounded and Sharp corners.
+- `@oddy-ink/static`: plain SVG files for every Rounded variant.
+- `@oddy-ink/react`: one React component per icon, for client components and Server Components.
+- Figma plugin, in development.

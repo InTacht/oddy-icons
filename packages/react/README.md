@@ -2,7 +2,7 @@
 
 The oddy icons as React components. One component per icon, with props for the finish, the corner style, size, colour and line weight. Works in React 18 and 19, in Client Components and in Server Components. No dependencies besides React. Browse the icons at [oddy.ink](https://oddy.ink).
 
-> **Not published yet.** This package cannot be installed from npm today.
+> **Pre-release.** This is a release candidate. Install it with the `next` tag, `npm install @oddy-ink/react@next`, and expect small changes before `0.1.0`.
 
 - 7,712 icons in 25 categories, drawn on a 24px grid.
 - Five finishes: `outline`, `filled`, `duotone`, `duo-stroke` and `frost`. Every icon has the first four. 1,800 icons also have Frost.

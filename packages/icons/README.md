@@ -2,7 +2,7 @@
 
 The oddy icon data and the engine that draws it. You give the engine an icon and some options, and it returns an SVG string. No dependencies. Browse the icons at [oddy.ink](https://oddy.ink).
 
-> **Not published yet.** This package cannot be installed from npm today.
+> **Pre-release.** This is a release candidate. Install it with the `next` tag, `npm install @oddy-ink/icons@next`, and expect small changes before `0.1.0`.
 
 - 7,712 icons in 25 categories, drawn on a 24px grid.
 - Five finishes: `outline`, `filled`, `duotone`, `duo-stroke` and `frost`. Every icon has the first four. 1,800 icons also have Frost.
@@ -70,7 +70,7 @@ console.log(library.totalBase); // 7712
 | `style` | `outline`, `filled`, `duotone`, `duo-stroke`, `frost` | `outline` | Frost falls back to Outline on icons without it. Check `icon.hasFrost` |
 | `corner` | `rounded`, `sharp` | `rounded` | Ignored by Frost |
 | `size` | number | `24` | Width and height in pixels |
-| `strokeWidth` | number | `1.25` | Drawn for `1`, `1.25`, `1.5` and `1.75`. Does not change how Frost looks |
+| `strokeWidth` | number | `1.25` | Drawn for `1`, `1.25`, `1.5` and `1.75`. Frost is designed for `1.25`, and `@oddy-ink/react` always draws it at that weight |
 | `color` | colour | `currentColor` | Line finishes: used only with `forExport`. Frost: six-digit hex that `plate` and `face` are derived from |
 | `plate` | colour | `#0B5CFF` | Frost only: the rear shape |
 | `face` | colour | `#B3CBFF` | Frost only: the front shape |

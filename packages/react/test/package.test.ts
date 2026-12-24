@@ -315,7 +315,7 @@ describe.each(PROJECT_NAMES)("in a project outside the repo, on %s", (name) => {
     const result = JSON.parse(await run(["node", "check.js"], project(), { NODE_ENV: "development" }));
 
     expect(result.react).toStartWith(`${major}.`);
-    expect(result.version).toBe("0.0.0");
+    expect(result.version).toBe((await Bun.file(new URL("../package.json", import.meta.url)).json()).version);
     expect(result.exports).toBe(2 * 7712 - 4);
     expect(result.same).toEqual([true, true, true, true, true, true, true]);
     expect(result.statics).toEqual([true, false, "wallet", "24-hours"]);

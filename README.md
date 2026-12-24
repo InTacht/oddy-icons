@@ -4,16 +4,16 @@
 
 That is 32,648 Rounded variants in total. Browse them at [oddy.ink](https://oddy.ink).
 
-> **Under construction.** Nothing here is published to npm or Figma Community yet. The names below are planned and cannot be installed today.
+> **Pre-release.** The npm packages are release candidates under the `next` tag. The Figma plugin is not on Figma Community yet.
 
-## What is coming
+## Packages
 
 | Package | What it is | Status |
 | --- | --- | --- |
-| `@oddy-ink/icons` | The icon data and a drawing engine with no dependencies | Not published yet |
-| `@oddy-ink/static` | Plain SVG files, Rounded corners | Not published yet |
-| `@oddy-ink/react` | React components | Not published yet |
-| Figma plugin | Search and insert icons as editable vectors | Not published yet |
+| [`@oddy-ink/icons`](./packages/icons) | The icon data and a drawing engine with no dependencies | Release candidate, `npm install @oddy-ink/icons@next` |
+| [`@oddy-ink/static`](./packages/static) | Plain SVG files, Rounded corners | Release candidate, `npm install @oddy-ink/static@next` |
+| [`@oddy-ink/react`](./packages/react) | React components | Release candidate, `npm install @oddy-ink/react@next` |
+| [Figma plugin](./apps/figma-plugin) | Search and insert icons as editable vectors | In development, not on Figma Community yet |
 
 ## Repo layout
 
@@ -25,7 +25,7 @@ packages/react         @oddy-ink/react
 apps/figma-plugin      Figma plugin
 ```
 
-Everything else is generated from `data/source.bin.gz` at build time and is never committed. Most of these folders are still placeholders.
+Everything else is generated from `data/source.bin.gz` at build time and is never committed.
 
 ## Development
 
