@@ -1,0 +1,45 @@
+name: Icon request
+description: Ask for a new icon, or a change to an existing one.
+title: "Icon request: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: The studio draws all icon artwork. Please use one issue per icon.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you ask
+      options:
+        - label: I searched oddy.ink and the open issues, and did not find this.
+          required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need?
+      options:
+        - A new icon
+        - A change to an existing icon
+        - An alias, so an existing icon is easier to find
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Icon name
+      description: The existing name, or a suggestion for a new one.
+      placeholder: coffee-cup
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: What the icon should mean, and the screen or product it is for.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links, sketches or examples of the object. Optional.

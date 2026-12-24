@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is drawn wrong, or a package or the plugin does not work.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: For security problems, use a private security advisory instead of this form.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - "@oddy-ink/icons"
+        - "@oddy-ink/static"
+        - "@oddy-ink/react"
+        - Figma plugin
+        - Icon artwork
+        - Docs or repository
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A small code sample or repository link helps most.
+    validations:
+      required: true
+  - type: input
+    id: icon
+    attributes:
+      label: Icon, finish and corner
+      description: If the problem is with specific icons.
+      placeholder: wallet, Duotone, Sharp
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Package or commit, plus runtime, framework or browser.

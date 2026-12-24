@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/InTacht/oddy-icons/security/advisories/new
+    about: Report vulnerabilities privately, not as a public issue.
+  - name: Browse the icons
+    url: https://oddy.ink
+    about: Check whether the icon you need already exists.
