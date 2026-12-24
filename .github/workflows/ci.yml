@@ -66,6 +66,56 @@ jobs:
       - name: Count check
         run: bun run scripts/count-check.ts
 
-      # Placeholder: an app that imports ten icons must bundle only those ten.
-      # - name: Tree-shake check
-      #   run: <command from the package checks>
+  # Real apps, built with the packed React package. Separate from `Check` because
+  # it installs Vite and Next.js.
+  apps:
+    name: Real apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+          cache-dependency-path: scripts/fixtures/*/package-lock.json
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Check the fixtures
+        run: |
+          bun run scripts/verify-treeshake.ts --check-setup
+          bun run scripts/verify-rsc.ts --check-setup --require-browser
+
+      - name: Build the React package
+        run: bunx turbo build --filter=@oddy-ink/react
+
+      # Skips only while the package has no build at all. Once it has one, missing
+      # output fails the checks below.
+      - name: Look for the React package
+        id: react
+        run: |
+          if [ -e packages/react/dist/index.js ] || jq -e .scripts.build packages/react/package.json > /dev/null; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::@oddy-ink/react has no build yet, so the real app checks are skipped."
+          fi
+
+      - name: Tree-shake check
+        if: steps.react.outputs.ready == 'true'
+        run: bun run scripts/verify-treeshake.ts
+
+      - name: Server Component check
+        if: steps.react.outputs.ready == 'true'
+        run: bun run scripts/verify-rsc.ts --require-browser
