@@ -1,9 +1,73 @@
 {
   "name": "@oddy-ink/react",
   "version": "0.0.0",
+  "description": "7,712 icons as React components in Outline, Filled, Duotone, Duo Stroke and Frost, with Rounded or Sharp corners. Works in Server Components.",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "react",
+    "react-icons",
+    "react-server-components",
+    "svg",
+    "svg-icons",
+    "duotone",
+    "outline-icons",
+    "design-system",
+    "oddy"
+  ],
+  "homepage": "https://oddy.ink",
+  "bugs": "https://github.com/InTacht/oddy-icons/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InTacht/oddy-icons.git",
+    "directory": "packages/react"
+  },
   "license": "MIT",
   "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "imports": {
+    "#runtime": {
+      "react-server": "./dist/runtime.rsc.js",
+      "default": "./dist/runtime.client.js"
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
   "devDependencies": {
-    "@oddy-ink/icons": "workspace:*"
+    "@happy-dom/global-registrator": "^21.0.0",
+    "@oddy-ink/icons": "workspace:*",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "react": "^19.2.0",
+    "react-18": "npm:react@18.3.1",
+    "react-dom": "^19.2.0",
+    "react-dom-18": "npm:react-dom@18.3.1",
+    "types-react-18": "npm:@types/react@^18.3.0"
   }
 }
