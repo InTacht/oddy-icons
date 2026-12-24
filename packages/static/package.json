@@ -1,8 +1,44 @@
 {
   "name": "@oddy-ink/static",
   "version": "0.0.0",
+  "description": "7,712 icons as plain SVG files in Outline, Filled, Duotone, Duo Stroke and Frost, with Rounded corners. No JavaScript needed.",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "svg",
+    "svg-icons",
+    "svg-files",
+    "duotone",
+    "outline-icons",
+    "oddy"
+  ],
+  "homepage": "https://oddy.ink",
+  "bugs": "https://github.com/InTacht/oddy-icons/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InTacht/oddy-icons.git",
+    "directory": "packages/static"
+  },
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./svg/*.svg": "./dist/svg/*.svg",
+    "./icons.json": "./dist/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
   "devDependencies": {
     "@oddy-ink/icons": "workspace:*"
   }
