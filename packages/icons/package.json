@@ -1,6 +1,6 @@
 {
   "name": "@oddy-ink/icons",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0",
   "description": "7,712 icons in Outline, Filled, Duotone, Duo Stroke and Frost, with Rounded or Sharp corners: the icon data and a drawing engine that turns it into SVG.",
   "keywords": [
     "icons",

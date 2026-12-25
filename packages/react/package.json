@@ -1,6 +1,6 @@
 {
   "name": "@oddy-ink/react",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0",
   "description": "7,712 icons as React components in Outline, Filled, Duotone, Duo Stroke and Frost, with Rounded or Sharp corners. Works in Server Components.",
   "keywords": [
     "icons",

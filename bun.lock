@@ -12,7 +12,7 @@
     },
     "apps/figma-plugin": {
       "name": "@oddy-ink/figma-plugin",
-      "version": "0.1.0-rc.2",
+      "version": "0.1.0",
       "devDependencies": {
         "@figma/plugin-typings": "^1.143.0",
         "@oddy-ink/icons": "workspace:*",
@@ -20,14 +20,14 @@
     },
     "packages/icons": {
       "name": "@oddy-ink/icons",
-      "version": "0.1.0-rc.2",
+      "version": "0.1.0",
       "devDependencies": {
         "dts-bundle-generator": "^10.0.0",
       },
     },
     "packages/react": {
       "name": "@oddy-ink/react",
-      "version": "0.1.0-rc.2",
+      "version": "0.1.0",
       "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.0",
         "@oddy-ink/icons": "workspace:*",
@@ -45,7 +45,7 @@
     },
     "packages/static": {
       "name": "@oddy-ink/static",
-      "version": "0.1.0-rc.2",
+      "version": "0.1.0",
       "devDependencies": {
         "@oddy-ink/icons": "workspace:*",
       },

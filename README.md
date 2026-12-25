@@ -4,15 +4,13 @@
 
 That is 32,648 Rounded variants in total. Browse them at [oddy.ink](https://oddy.ink).
 
-> **Pre-release.** The npm packages are release candidates under the `next` tag. The Figma plugin is not on Figma Community yet.
-
 ## Packages
 
-| Package | What it is | Status |
+| Package | What it is | Install |
 | --- | --- | --- |
-| [`@oddy-ink/icons`](./packages/icons) | The icon data and a drawing engine with no dependencies | Release candidate, `npm install @oddy-ink/icons@next` |
-| [`@oddy-ink/static`](./packages/static) | Plain SVG files, Rounded corners | Release candidate, `npm install @oddy-ink/static@next` |
-| [`@oddy-ink/react`](./packages/react) | React components | Release candidate, `npm install @oddy-ink/react@next` |
+| [`@oddy-ink/icons`](./packages/icons) | The icon data and a drawing engine with no dependencies | `npm install @oddy-ink/icons` |
+| [`@oddy-ink/static`](./packages/static) | Plain SVG files, Rounded corners | `npm install @oddy-ink/static` |
+| [`@oddy-ink/react`](./packages/react) | React components | `npm install @oddy-ink/react` |
 | [Figma plugin](./apps/figma-plugin) | Search and insert icons as editable vectors | In development, not on Figma Community yet |
 
 ## Repo layout

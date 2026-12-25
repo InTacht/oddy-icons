@@ -2,8 +2,6 @@
 
 The oddy icons as plain SVG files. No JavaScript and no dependencies. Browse the icons at [oddy.ink](https://oddy.ink).
 
-> **Pre-release.** This is a release candidate. Install it with the `next` tag, `npm install @oddy-ink/static@next`, and expect small changes before `0.1.0`.
-
 - 7,712 icons in 25 categories, drawn on a 24px grid.
 - Five finishes: `outline`, `filled`, `duotone`, `duo-stroke` and `frost`. Every icon has the first four. 1,800 icons also have Frost.
 - 32,648 Rounded variants, one file each, 24px with a stroke weight of 1.25.
