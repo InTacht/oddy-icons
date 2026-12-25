@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.1.0-rc.2]
+
+First release published automatically from GitHub, with provenance. The icons and the code are the same as in `0.1.0-rc.1`.
+
 ## [0.1.0-rc.1]
 
 First release candidate, published to npm under the `next` tag.
