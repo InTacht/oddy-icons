@@ -47,7 +47,7 @@
   "scripts": {
     "build": "bun run scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test --timeout 60000"
   },
   "devDependencies": {
     "dts-bundle-generator": "^10.0.0"

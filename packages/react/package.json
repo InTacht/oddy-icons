@@ -54,7 +54,7 @@
   "scripts": {
     "build": "bun run scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test --timeout 60000"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

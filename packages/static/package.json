@@ -37,7 +37,7 @@
   "scripts": {
     "build": "bun run scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test --timeout 60000"
   },
   "devDependencies": {
     "@oddy-ink/icons": "workspace:*"

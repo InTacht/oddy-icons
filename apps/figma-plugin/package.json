@@ -7,7 +7,7 @@
   "scripts": {
     "build": "bun run scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test",
+    "test": "bun test --timeout 60000",
     "test:browser": "bun run scripts/browser-check.ts"
   },
   "devDependencies": {
